@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Split shared expenses in rupees, account for repayments, and see who owes what. No login or server.">
+<title>SplitLedger | Settle shared expenses</title><link rel="stylesheet" href="./style.css"></head>
+<body>
+<a class="skip" href="#main">Skip to ledger</a>
+<header class="top frame"><div class="brand"><span class="mark" aria-hidden="true">₹</span> SplitLedger</div><span class="badge"><i aria-hidden="true"></i> On-device ledger</span></header>
+<main id="main" class="frame">
+<section class="hero" aria-labelledby="hero-title">
+<div><p class="eyebrow"><span></span> GROUP EXPENSE WORKSPACE</p><h1 id="hero-title">The fairest way<br>to <em>split the bill.</em></h1><p class="intro">Track what everyone paid, log money already sent, and see exactly who still owes whom.</p></div>
+<div class="hero-actions"><button id="demo" type="button" class="secondary">Load sample ledger</button><button id="clear" type="button" class="quiet">Start fresh</button></div>
+</section>
+<section class="metrics" aria-label="Ledger overview">
+<div class="metric"><span>Group spending</span><strong id="spending">₹0.00</strong><small>Expenses only</small></div>
+<div class="metric"><span>Already transferred</span><strong id="transferred">₹0.00</strong><small>Repayments logged</small></div>
+<div class="metric accent"><span>Left to settle</span><strong id="outstanding">₹0.00</strong><small id="payment-count">No payments due</small></div>
+</section>
+<div class="notice" role="status" id="status"></div>
+<div class="layout">
+<div class="stack">
+<section class="panel" aria-labelledby="entry-title">
+<div class="kicker">01 / TRACK</div><h2 id="entry-title">Add an entry</h2><p class="sub">Record a bill or money someone already sent.</p>
+<form id="entry-form">
+<div class="grid"><label>Entry type<select id="kind"><option value="expense">Shared expense</option><option value="transfer">Repayment</option></select></label><label>Amount (₹)<input id="amount" inputmode="decimal" maxlength="10" placeholder="0.00" required></label></div>
+<label id="entry-label">Description<input id="description" maxlength="70" placeholder="e.g. Groceries"></label>
+<div class="grid" id="people-fields"><label><span id="from-label">Paid by</span><select id="from" required></select></label><label id="to-field" hidden>Sent to<select id="to"></select></label></div>
+<fieldset id="sharing"><legend>Split equally among</legend><div id="shares"></div><small class="form-hint">Who paid the bill and who shares it can be different.</small></fieldset>
+<div class="action-row"><button class="primary" id="submit-entry" type="submit">Add expense</button><button class="quiet" id="cancel-edit" type="button" hidden>Cancel edit</button></div>
+</form>
+</section>
+<section class="panel" aria-labelledby="group-title">
+<div class="kicker">02 / GROUP</div><h2 id="group-title">Participants</h2><p class="sub">People with entries can be renamed, but not removed.</p>
+<form id="people-form" class="participant-form"><label for="person" class="sr-only">Participant name</label><input id="person" placeholder="Add a name" maxlength="30" required><button class="secondary" type="submit" id="person-submit">Add person</button><button class="quiet" type="button" id="cancel-person" hidden>Cancel</button></form><ul id="people" class="rows"></ul>
+</section>
+</div>
+<div class="stack">
+<section class="panel" aria-labelledby="settlement-title">
+<div class="panel-head"><div><div class="kicker">03 / SETTLE</div><h2 id="settlement-title">Who pays whom</h2></div><button id="copy" class="quiet" type="button">Copy summary</button></div>
+<p class="sub">These are suggested payments, not money moves. Log each payment after it happens.</p>
+<ul id="payments" class="rows"></ul>
+<details><summary>See each person's balance</summary><ul id="balances" class="rows"></ul></details>
+</section>
+<section class="panel" aria-labelledby="history-title">
+<div class="panel-head"><div><div class="kicker">04 / REVIEW</div><h2 id="history-title">Ledger history</h2></div><span id="entry-count" class="count"></span></div>
+<p class="sub">Newer entries appear first.</p><ul id="entries" class="rows"></ul>
+</section>
+</div></div>
+</main>
+<footer class="frame">SplitLedger <span>•</span> INR only · No login · Stored in this browser</footer>
+<script type="module" src="./app.mjs"></script>
+</body></html>
